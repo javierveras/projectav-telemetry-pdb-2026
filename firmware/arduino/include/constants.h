@@ -41,7 +41,7 @@ namespace PIN // Pin assignments
     constexpr uint8_t BATTERY_CELL_VOLTAGE[4] = { A12, A13, A14, A15 };
     //Battery Management System
     constexpr uint8_t LED_OUTPUT[4] = { 2, 3, 4, 5 };
-    constexpr uint8_t BUZZER = 7;
+    constexpr uint8_t BUZZER = 12;
     //Data-Logging
     constexpr uint8_t CARD_TO_ARDUINO = 50; //MISO
     constexpr uint8_t ARDUINO_TO_CARD = 51; //MOSI

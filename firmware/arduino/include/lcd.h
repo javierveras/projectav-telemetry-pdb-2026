@@ -47,7 +47,7 @@ public:
         unsigned long now = millis();
 
         // Change page every 3 seconds
-        if (now - lastPageChange >= 3000)
+        if (now - lastPageChange >= 5000)
         {
             lastPageChange = now;
             currentPage = (currentPage + 1) % 5;

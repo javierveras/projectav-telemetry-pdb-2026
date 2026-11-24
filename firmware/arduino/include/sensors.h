@@ -295,15 +295,21 @@ public:
         uint16_t adcReading = analogRead(pin);
 
         // Convert ADC value to sensor voltage
+
         float sensorVoltage =
             adcReading *
             (ARDUINO_VOLTAGE_REF / 1023.0f);
 
-        // Convert sensor voltage to current
-        float current =
+        float current = 
+            // Convert sensor voltage to current
+        current =
             -1 * (sensorVoltage - zeroCurrentVoltage) /
             CURRENT_SENSITIVITY;
 
+
+        if (current < 0.0f) {
+            current = 0.0f;
+        }
         updateStatistics(current);
     }
 
@@ -474,7 +480,7 @@ public:
     float readVoltage() override
     {
         constexpr float CELL_ADC_REFERENCE = 4.48f;
-        constexpr float CELL_DIVIDER_RATIO = 0.267f;
+        constexpr float CELL_DIVIDER_RATIO = 0.275f;
 
         uint16_t adcReading = analogRead(pin);
 
